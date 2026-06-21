@@ -1,0 +1,36 @@
+# MGSX Workflow-AI — base pre-commit gates for helpit-api (Python · uv · FastAPI).
+# Order: format -> static analysis -> unit tests.
+# NOTE: requires pyproject.toml + ruff/mypy in [dependency-groups.dev]; these gates
+# only run once the project is scaffolded (see CLAUDE.md "Status — Bootstrap").
+default_stages: [pre-commit]
+exclude: '(^bin/|/bin/|^obj/|/obj/|node_modules/|dist/|build/)'
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-added-large-files
+        args: ['--maxkb=5000']
+  - repo: local
+    hooks:
+      - id: format
+        name: Format Code (ruff)
+        entry: uv run ruff format --check .
+        language: system
+        pass_filenames: false
+      - id: lint
+        name: Lint (ruff)
+        entry: uv run ruff check .
+        language: system
+        pass_filenames: false
+      - id: typecheck
+        name: Static Analysis (mypy)
+        entry: uv run mypy src
+        language: system
+        pass_filenames: false
+      - id: test-unit
+        name: Unit Tests (pytest)
+        entry: uv run pytest
+        language: system
+        pass_filenames: false

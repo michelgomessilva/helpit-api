@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "ask": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.env)",
+      "Edit(**/.env)",
+      "Edit(**/.env.*)",
+      "Edit(**/*.env)",
+      "Write(**/.env)",
+      "Write(**/.env.*)",
+      "Write(**/*.env)",
+      "Read(**/secrets.*)",
+      "Edit(**/secrets.*)",
+      "Write(**/secrets.*)",
+      "Read(**/*secret*.json)",
+      "Read(**/*credential*.json)",
+      "Read(**/service-account*.json)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.pfx)",
+      "Read(**/*.p12)",
+      "Read(**/docker-compose*.yml)",
+      "Read(**/docker-compose*.yaml)",
+      "Edit(**/docker-compose*.yml)",
+      "Edit(**/docker-compose*.yaml)",
+      "Read(**/*.tfvars)",
+      "Edit(**/*.tfvars)",
+      "Read(**/.pypirc)",
+      "Read(**/alembic.ini)"
+    ]
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true,
+    "context-mode@context-mode": true,
+    "claude-md-management@claude-plugins-official": true,
+    "claude-code-setup@claude-plugins-official": true,
+    "code-review@claude-plugins-official": true,
+    "pr-review-toolkit@claude-plugins-official": true,
+    "context7@claude-plugins-official": true,
+    "skill-creator@claude-plugins-official": true,
+    "mgsx-workflow-ai@mgsx-workflow-ai": true
+  }
+}
