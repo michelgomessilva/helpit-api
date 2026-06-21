@@ -1,0 +1,2 @@
+# Normalize line endings: detect text automatically, check out with CRLF on all platforms.
+* text=auto eol=crlf
